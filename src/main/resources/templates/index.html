@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ToDo App</title>
+  </head>
+  <body>
+    <h1>Welcome to your To-Do App!</h1>
+
+    <form th:action="@{/add}" th:object="${todo}" method="post">
+      <input
+        type="text"
+        th:field="*{title}"
+        placeholder="Enter new todo"
+        required
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul>
+      <li th:each="todo: ${todos}">
+        <span th:text="${todo?.title}">Task</span>
+
+        <!--Delete-->
+        <form
+          th:action="@{/delete/{id}(id=${todo.id})}"
+          method="post"
+          style="display: inline"
+        >
+          <button type="submit">Delete</button>
+        </form>
+
+        <!--Edit-->
+        <a th:href="@{/edit/{id}(id=${todo.id})}" style="margin-left: 10px">Edit</a>
+
+        <!-- Hidden update form -->
+        <form
+          th:action="@{/update}"
+          method="post"
+          style="display: none"
+          class="edit-form"
+        >
+          <input type="hidden" name="id" th:value="${todo.id}" />
+          <input type="text" name="title" th:value="${todo.title}" />
+          <button type="submit">Save</button>
+        </form>
+      </li>
+    </ul>
+  </body>
+</html>
